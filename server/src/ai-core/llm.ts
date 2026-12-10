@@ -7,6 +7,9 @@ interface Completion { text: string; inTok: number; outTok: number }
 type Provider = { name: string; call: (o: CallOpts) => Promise<Completion> };
 interface CallOpts { system: string; user: string; temperature: number; tier: 'fast' | 'judge' }
 
+// Start with gemini-3.8-flash or gemini-4-hydrogen for your main test logic, and switch to
+// gemini-3.5-flash-lite when running tight retry/test loops so you conserve quota.
+// You can also inspect Usage and Logs in AI Studio as you test.
 // ---- Models (override with env) ----
 const GEMINI_FAST = process.env.GEMINI_MODEL_FAST ?? 'gemini-2.5-flash';
 const GEMINI_JUDGE = process.env.GEMINI_MODEL_JUDGE ?? 'gemini-2.5-flash';
